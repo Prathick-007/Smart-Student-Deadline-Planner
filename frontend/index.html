@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Authentication Guard -->
+    <script defer src="/static/js/auth-guard.js"></script>
+
+    <title>Smart Student Deadline Planner</title>
+
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>StudySmart</h2>
+                <span>Student Planner</span>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#tasks-section" class="nav-link">✓ My Tasks</a>
+            <a href="#schedule-section" class="nav-link">◷ Study Schedule</a>
+            <a href="#analytics-section" class="nav-link">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>✦ Study smarter</span>
+                <p>Plan your work. Achieve your goals.</p>
+            </div>
+
+            <span class="version">Version 1.0.0</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1>My Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="today-date" id="today-date"></span>
+                <div class="avatar">S</div>
+            </div>
+
+        </header>
+
+        <!-- Welcome Section -->
+        <section id="dashboard" class="welcome-section">
+
+            <div>
+                <p class="eyebrow light">YOUR PERSONAL STUDY ASSISTANT</p>
+
+                <h2>
+                    Welcome, <span id="student-name">Student</span>!
+                </h2>
+
+                <p>
+                    Stay organized, stay ahead and make every study
+                    hour count. Manage your assignments, prioritize
+                    deadlines and achieve your academic goals.
+                </p>
+            </div>
+
+            <div class="welcome-symbol">✦</div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid" id="analytics-cards">
+
+            <div class="stat-card">
+                <span class="stat-icon blue">▦</span>
+                <p>Total Tasks</p>
+                <h2 id="total-tasks">0</h2>
+                <span class="stat-description">All assignments</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon green">✓</span>
+                <p>Completed</p>
+                <h2 id="completed-tasks">0</h2>
+                <span class="stat-description">Finished assignments</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon orange">◷</span>
+                <p>Pending</p>
+                <h2 id="pending-tasks">0</h2>
+                <span class="stat-description">Tasks to complete</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon red">!</span>
+                <p>Overdue</p>
+                <h2 id="overdue-tasks">0</h2>
+                <span class="stat-description">Past their deadlines</span>
+            </div>
+
+        </section>
+
+        <!-- Task Management -->
+        <section class="content-section" id="tasks-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">TASK MANAGEMENT</p>
+                    <h2>My Tasks</h2>
+                    <p class="section-description">
+                        Organize and manage your assignments.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="show-task-form">
+                    + Add New Task
+                </button>
+
+            </div>
+
+            <!-- Add/Edit Task Form -->
+            <div class="task-form-card hidden" id="task-form-card">
+
+                <h3 id="form-heading">Add a New Task</h3>
+
+                <form id="task-form">
+
+                    <input type="hidden" id="task-id">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="task-title">Task Title *</label>
+                            <input
+                                id="task-title"
+                                type="text"
+                                placeholder="e.g. Python Assignment"
+                                required
+                                maxlength="200"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-subject">Subject *</label>
+                            <input
+                                id="task-subject"
+                                type="text"
+                                placeholder="e.g. Python"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-deadline">Deadline *</label>
+                            <input
+                                id="task-deadline"
+                                type="date"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-difficulty">Difficulty *</label>
+
+                            <select id="task-difficulty" required>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-hours">Estimated Hours *</label>
+
+                            <input
+                                id="task-hours"
+                                type="number"
+                                min="0.1"
+                                max="100"
+                                step="0.1"
+                                placeholder="e.g. 2"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="task-description">Description</label>
+
+                            <textarea
+                                id="task-description"
+                                rows="3"
+                                placeholder="Enter task details..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="save-task-button"
+                        >
+                            Save Task
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-task-form"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Task List -->
+            <div class="task-toolbar">
+
+                <h3>Assignment List</h3>
+
+                <select id="task-filter">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div id="task-list" class="task-list">
+                <p class="empty-state">Loading tasks...</p>
+            </div>
+
+        </section>
+
+        <!-- Study Schedule -->
+        <section class="content-section" id="schedule-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SMART PLANNING</p>
+                    <h2>Daily Study Schedule</h2>
+
+                    <p class="section-description">
+                        Generate a study plan based on your available time.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="schedule-panel">
+
+                <div class="schedule-controls">
+
+                    <div class="form-group">
+
+                        <label for="available-hours">
+                            Available Study Hours Today
+                        </label>
+
+                        <input
+                            id="available-hours"
+                            type="number"
+                            min="0.1"
+                            max="24"
+                            step="0.5"
+                            value="4"
+                        >
+
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="generate-schedule"
+                    >
+                        Generate My Schedule
+                    </button>
+
+                </div>
+
+                <div
+                    id="schedule-summary"
+                    class="schedule-summary hidden"
+                ></div>
+
+                <div id="schedule-list">
+                    <p class="empty-state">
+                        Your generated study plan will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="content-section" id="analytics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PERFORMANCE TRACKING</p>
+                    <h2>Academic Analytics</h2>
+
+                    <p class="section-description">
+                        Understand your workload and study progress.
+                    </p>
+                </div>
+
+                <button
+                    class="secondary-button"
+                    id="refresh-analytics"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="analytics-layout">
+
+                <div class="analytics-card">
+
+                    <h3>Completion Progress</h3>
+
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+
+                    <h2 id="completion-percentage">0%</h2>
+
+                    <p>Overall task completion</p>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <h3>Pending Workload</h3>
+
+                    <h2>
+                        <span id="pending-hours">0</span>
+                        <small>hours</small>
+                    </h2>
+
+                    <p>Estimated hours needed for pending tasks</p>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <h3>Deadline Overview</h3>
+
+                    <h2 id="analytics-overdue">0</h2>
+
+                    <p>Overdue unfinished assignments</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>Smart Student Deadline Planner © 2026</p>
+
+            <p>Plan better. Study smarter. Achieve more.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification"></div>
+
+<!-- JavaScript Files -->
+<script type="module" src="/static/js/tasks.js"></script>
+<script type="module" src="/static/js/schedule.js"></script>
+<script type="module" src="/static/js/analytics.js"></script>
+
+</body>
+</html>
